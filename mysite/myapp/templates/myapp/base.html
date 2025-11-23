@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title></title>
+</head>
+<body>
+    <nav class="shadow-lg">
+        <div class="flex flex-wrap justify-between ml-5 items-center mx-auto px-4 py-2.5">
+            <a class="flex items-center" href="{% url 'index' %}">
+                <img class="h-9 m-3" src="https://cdn2.iconfinder.com/data/icons/vivid/48/cart-1024.png" alt="">
+                <span class="self-center tect-xml font-semibold">Digital Marketplace</span>
+            </a>
+            <div class="flex items-center">
+                <a href="" class="mr-6 text-sm font-medium text-grey-500">Dashboard</a>
+                <a href="" class="mr-6 text-sm font-medium text-grey-500">Sales</a>
+                <a href="" class="mr-6 text-sm font-medium text-grey-500">Orders</a>
+                <a href="" class="mr-6 text-sm font-medium text-grey-500">Create products</a>
+                <a href="" class="mr-6 text-sm font-medium text-grey-500">Logout</a>
+            </div>
+        </div>
+    </nav>
+    {% block body %}
+      
+    {% endblock body %}
+</body>
+</html>

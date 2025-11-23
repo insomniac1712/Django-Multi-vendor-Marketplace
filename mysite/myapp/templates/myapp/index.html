@@ -1,0 +1,33 @@
+{% extends "myapp/base.html" %}
+
+{% block body %}
+<div class="product-container flex">
+    {% for product in products %}
+    <div class="product shadow-lg w-1/4 rounded-lg m-10 ">
+        <div class="product-image">
+            <img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" alt="">
+        </div>
+        <div class="p-5">
+            <div class="font-bold">
+                {{ product.name }}
+            </div>
+            <div>
+                {{ product.description }} 
+            </div>
+            <div class="text-green-700 font-bold ">
+                ₹{{ product.price }}
+            </div>
+            <div class="mt-5">
+                <a class="bg-green-500 text-white px-4 py-2" href="{% url 'detail' product.id %}">View Details</a>
+            </div>
+        </div>
+    </div>
+  {% endfor %}
+</div>
+  
+{% endblock body %}
+
+  
+  
+ 
+  <br> 

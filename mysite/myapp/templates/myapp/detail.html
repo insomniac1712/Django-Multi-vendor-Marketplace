@@ -1,0 +1,69 @@
+{% extends "myapp/base.html" %}
+
+{% block body %}
+  <div class="flex p-10 ">
+    <div>
+      <img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" alt="">
+    </div>
+    <div class="pl-10">
+      <div class="text-4xl mb-4">{{ product.name }}</div>
+      <div class="mb-4">{{ product.description }}</div>
+      <div class="mb-4 text-green-700 font-bold">₹{{ product.price }}</div>
+      <div>
+        <button id="checkout-button" class="bg-green-500 text-white px-4 py-2 rounded-sm">Buy now</button>
+      </div>
+      <div id="myemail" hidden>{{ request.user.email }}</div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const checkoutButton = document.getElementById('checkout-button');
+
+    checkoutButton.addEventListener('click', async function () {
+      const email = (document.getElementById('myemail')?.textContent || '').trim();
+
+      try {
+        const res = await fetch("{% url 'api_checkout_session' id=product.id %}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ email })
+        });
+
+        if (!res.ok) {
+          alert("Failed to create order");
+          return;
+        }
+
+        const data = await res.json();
+
+        const options = {
+          key: data.key_id,
+          amount: data.amount,
+          currency: data.currency,
+          name: "{{ product.name|escapejs }}",
+          description: "Purchase",
+          order_id: data.order_id,
+          prefill: { email: email },
+          handler: function (response) {
+            window.location.href = "{% url 'success' %}?id=" + response.razorpay_order_id;
+          },
+          modal: {
+            ondismiss: function () {
+              window.location.href = "{% url 'failed' %}";
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.on("payment.failed", function () {
+          window.location.href = "{% url 'failed' %}";
+        });
+        rzp.open();
+      } catch (e) {
+        console.error(e);
+        alert("Something went wrong. Please try again.");
+      }
+    });
+  </script>
+{% endblock body %}
